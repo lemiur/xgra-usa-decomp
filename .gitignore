@@ -1,0 +1,6 @@
+# the retail executable is yours to supply; nothing from it is committed
+orig/
+build/
+__pycache__/
+# contents of the executable that extract.py writes out
+include/*_data.h

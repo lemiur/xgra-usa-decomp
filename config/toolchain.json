@@ -1,0 +1,11 @@
+{
+  "compilers": "~/ps2-compilers",
+  "cc": "ee-gcc2.95.3-114",
+  "as": "ee-gcc2.95.3-114/lib/gcc-lib/ee/2.95.3/ps2eeas.exe",
+  "cpp": "ee-gcc2.9-991111/bin/ee-gcc",
+  "cflags": "-O2 -g -G8 -ffast-math",
+  "asflags": "-g -G8",
+  "projects": "XG4/CODE/main=inc,../../../Libraries,../../../libraries/utility/inc,.. XG4/CODE/WorldRender=inc,../../../Libraries,.. XG4/CODE/XG4Col=inc,X:/DEV/Libraries,.. Libraries/Collision=./inc,.. Libraries/*=inc,..",
+  "capitals": "XG4/CODE/main/src/Replay.C XG4/CODE/main/src/XAI.C Libraries/RES/Src/Res.C Libraries/UTILITY/src/Random.C Libraries/SCRIPT/Src/Script.C",
+  "encoding": "cp932"
+}

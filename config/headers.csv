@@ -1,0 +1,3 @@
+header,line,name,prototype,copies,size,address
+XG4/CODE/XG4Col/inc/xg4colprivate.h,221,XG4ColChecksum,"u32 XG4ColChecksum(u32 input, void *data, int size)",1,80,0x001C8FC0
+XG4/CODE/XG4Col/inc/xg4colprivate.h,223,XG4ColChecksum,"u32 XG4ColChecksum(u32 input, void *data, int size)",5,80,0x00105C80

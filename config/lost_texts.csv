@@ -1,0 +1,20 @@
+file,address,text
+XG4/CODE/main/src/game.c,0x00261D10,Animated Objects
+XG4/CODE/main/src/game.c,0x00261D28,Solid World Stuff
+XG4/CODE/main/src/game.c,0x00261D40,Sort: Total
+XG4/CODE/main/src/game.c,0x00261D50,Sort: Track Alpha
+XG4/CODE/main/src/game.c,0x00261D68,Sort: Obj. Alpha
+XG4/CODE/main/src/game.c,0x00261D80,Sort: Destroyed
+XG4/CODE/main/src/game.c,0x00261D90,Sort: Debris
+XG4/CODE/main/src/game.c,0x00261DA0,Sort: Particles
+XG4/CODE/main/src/game.c,0x00261DB0,Sort: Pickups
+XG4/CODE/main/src/game.c,0x00261DC0,Sort: Veffects
+XG4/CODE/main/src/game.c,0x00261DD0,Sort: Weapons
+XG4/CODE/main/src/game.c,0x00261DE0,Sort: Spl-Anims
+XG4/CODE/main/src/game.c,0x00261DF0,Particle Updates
+XG4/CODE/main/src/game.c,0x00261E08,Cycle Physics
+XG4/CODE/main/src/game.c,0x00261E18,Cycle Updates
+XG4/CODE/main/src/game.c,0x00261E28,Cycle Render
+XG4/CODE/main/src/game.c,0x00261E38,Shadow Process
+XG4/CODE/main/src/game.c,0x00261E48,Whole Frame
+XG4/CODE/main/src/XG4Camera.c,0x002651C8,upward ahead\n
