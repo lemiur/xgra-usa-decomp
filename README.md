@@ -3,8 +3,8 @@
 A byte-matching decompilation of **XGRA: Extreme G Racing Association (USA)**, PlayStation 2, SLUS-20632. Its executable has the debug info, so types, names, source files and lines are the originals. It is optimised.
 A prototype of September 2002, built without optimisation, has a decompilation of its own (https://github.com/lemiur/xgra-prototype-decomp), and this one started from that source.
 
-**Progress: 2,540 of 2,547 functions** of the game's own code compile to the original's bytes, 98.78% of 1,050,044 bytes, and 117 of the 124 files are complete, constants included.
-Seven functions are missing, one in each of the other files: `notes/open/` has the best version of each, with what differs.
+**Progress: 2,541 of 2,547 functions** of the game's own code compile to the original's bytes, 98.84% of 1,050,044 bytes, and 118 of the 124 files are complete, constants included.
+Six functions are missing, one in each of the other files: `notes/open/` has the best version of each, with what differs.
 
 NOTES.md says what differs from the prototype, how the compiler was found, which odd forms the source has and why, and what is still open.
 
@@ -20,7 +20,7 @@ This is an unofficial project, not connected with the game's developer or publis
    preprocessor is a Linux one. Plain Linux isn't tested.
 3. `python tools/extract.py` has to come first: it writes `include/xg4fonts_data.h`, without which XG4FONTS.c doesn't compile. Then `python tools/build.py --types`: all 7,213 layout checks must pass.
 4. Build the C tools with the host `gcc` in WSL: `wsl.exe -e make -C tools`. They go to `build/bin/`.
-5. `python tools/compare.py` (about a minute) must say `2540 of 2547 functions match` and end with exit code 0, and `wsl.exe -e build/bin/rules` must report 0 [match] findings.
+5. `python tools/compare.py` (about a minute) must say `2541 of 2547 functions match` and end with exit code 0, and `wsl.exe -e build/bin/rules` must report 0 [match] findings.
 
 You need Python 3.9 or later. `pip install capstone` adds instruction text to the listings.
 
@@ -102,7 +102,7 @@ The self-tests of the tools are in [Hard Hitter Tennis](https://github.com/lemiu
 
 ## Not done yet
 
-- Seven functions are open.
+- Six functions are open.
 - The game was never run for this project. What the comments say about it comes from reading the code.
 - There is no link step: functions are compared one by one, and no complete executable is built.
 - The names of about 300 locals, of many constants and of about 30 inline functions are ours or the prototype's, because this release's debug info doesn't have them.

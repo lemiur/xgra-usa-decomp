@@ -16,3 +16,4 @@ VeffectTypeSpriteMulti,if,pVeffect->misc != 0.0f,"0.0f is put into a register on
 XG4CameraSetDefaults,macro,4,"the records have four empty blocks, two behind each group of 18 values, and no instruction moves across those places"
 XG4ColDEBUGDrawColPolys,macro,1,"the address of gXG4ColVar for the test of pDebugPoly stands behind the last store of XBegin. Lines 746 to 776 left no code, and min and max of the records are unused"
 XTexEnsureResident,if,pTex->format,"no instruction of the test is left, but two values are loaded again behind it; the prototype has this test at this place, with a message under it"
+AnimObjRender,macro,1,"lines 157 to 180 of the original left no code, and nothing moves across them: `move fp,v0` of line 156 stands in front of `lw a0,4(s7)` of line 181, and `move a6,zero` first among the arguments. The macro matches at no other place of the function"

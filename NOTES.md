@@ -4,10 +4,10 @@ What is said here is about this release, SLUS-20632. The prototype of 2002-09-23
 
 ## Where it stands (2026-12-25)
 
-**2,540 of 2,547 functions match** (1,037,248 of 1,050,044 bytes, 98.78%) and have no [match] finding. `compare.py`, `rules` and `build.py --types` (7,213 of 7,213 checks) end with exit code 0.
+**2,541 of 2,547 functions match** (1,037,900 of 1,050,044 bytes, 98.84%) and have no [match] finding. `compare.py`, `rules` and `build.py --types` (7,213 of 7,213 checks) end with exit code 0.
 
-- **117 of the 124 files are complete,** texts and constants included; game.c and XG4Camera.c without the texts that no code reads ("Lost texts").
-- **Seven functions are open,** one in each of the other files: see "The open functions".
+- **118 of the 124 files are complete,** texts and constants included; game.c and XG4Camera.c without the texts that no code reads ("Lost texts").
+- **Six functions are open,** one in each of the other files: see "The open functions".
 - **The start:** 609 functions of the prototype's source (96,008 bytes) matched as they were, with only the asserts taken out and this release's types.
 - **The machine drafts** (`tools/draft_measure.sh`) are made for unoptimised code. Of 2,547 only 21 match untouched, 176 bytes.
 - **The 496 advisories of `rules`** are no mistakes of the match: 340 on names (R7: 307 of them are locals that neither debug info names), 54 on functions that stand in the order of the lines, not of the addresses (R15), 43 on the assembly for vector unit 0 (R18), and 59 others (R4, R6, R17, R25), most of them the places of
@@ -90,7 +90,7 @@ Each stands only at the places listed, because the original's code shows it ther
 | | the same in an inline function of the .c file | _BikeShieldUpdate with BikeShieldMorphRow (our name) | the inner loop has 26 such instructions, all of line 248 of cycle.c, in a block with the parameters pVertices and pSize. The function's own lines are 5468 to 5682. Written straight into the loop, 10 instructions differ |
 | 3 | GET_FPU_STATE, SET_FPU_STATE | DebugCheckFPUState | `cfc1 s0,$31` (1B1E2C) and `ctc1 s0,$31` (1B1E94) |
 | 4 | a local that is set and never read | LevelLoad, LevelFree (pCoreRes), FeckLibAddMenu (pRes), CycleVeffectTyreMarks (forwardSpeed), CycleVeffectUpdate (currentSpeed), VeffectTypeGlowSprite (wd, ht) | `config/accepted.csv`. Without it 27 of 69, 15 of 41, 17 of 97, 27 of 170, 44 of 421 and 186 of 559 instructions differ |
-| 5 | an empty macro, LOST_MACRO | XG4ColDEBUGDrawColPolys, XG4CameraSetDefaults (four times), VeffectPolySetup | the same file. Without it 17 of 239, 63 of 74 and 2 of 303 differ |
+| 5 | an empty macro, LOST_MACRO | XG4ColDEBUGDrawColPolys, XG4CameraSetDefaults (four times), VeffectPolySetup, AnimObjRender | the same file. Without it 17 of 239, 63 of 74, 2 of 303 and 17 of 163 differ |
 | | an empty `if` | XTexEnsureResident, HudDrawHZ_RacePosLineRes, VeffectTypeSpriteMulti | the same file. Without it 17 of 345, 27 of 265 and 9 of 698 differ |
 | | code behind a `return` | ShowSplashScreen | the same file. Without it the function would have 2 instructions in place of 4 |
 | 6 | the colour byte macros on a u32 | FeckLibRenderOptionColour (colour, colour2, newColour) | the records say u32; sFeckColour is a typedef of it |
@@ -113,7 +113,6 @@ Each stands only at the places listed, because the original's code shows it ther
 
 | function | bytes that differ from the original | why it stays open |
 |---|---|---|
-| AnimObjRender (Anim_obj.c) | 17 of 163 instructions | a test that left no instruction is missing between lines 157 and 180. With a guess at it 3 differ. No form matches |
 | BikeSelectUpdate (bikeselect.c) | 79 of 261 | line 340 makes its address from gBikeSelectVar, not from the player's pointer, and so $s0 to $s3 come in another order. With a guessed test in front of it 62 differ. No form matches |
 | CycleStatusInit (cycle.c) | 4 of 158 | shieldMaxMod is in $f3, not in $f2; about 150 forms tried |
 | XRenderObject (xrender_ps2.c) | 13 of 1,881 | the order of the same instructions at the ends of the three copies of XRenderSetupPass; about 40 forms tried |

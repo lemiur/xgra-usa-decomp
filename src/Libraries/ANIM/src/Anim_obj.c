@@ -41,6 +41,72 @@ s32 animsRendered = 0;
 
 /*
 ================
+AnimObjRender
+
+Finds the pose of an object, and draws it: as a skin, or as a model for each node. With pAABB, nothing is drawn if that box can't be seen at the place of the object
+================
+*/
+void AnimObjRender(sAnimData *pAnimData, sAnimCtrl *pAnimCtrl, sVec3 *pPos, sMat33 *pMat, tTime t, sAnimMod *pAnimMod,
+        sAABB *pAABB)
+{
+    sAnimObjClass *pAnimObjVar = &gAnimObjVar;
+    s32 sk;
+    s32 frame;
+    sSkinC *pSkinC;
+
+    XMatrixMode(X_MODEL);
+    XLoadIdentity();
+    frame = XGetInteger(X_INTEGER_FRAME_NUMBER);
+
+    LOST_MACRO();    // something stood here that left no code
+
+    AnimOutputFrame(pAnimObjVar->pAnimOutput, pAnimCtrl, t, pPos, pMat, pAnimMod, 0);
+
+    if (pAABB) {
+        sAABB copyAABB;
+
+        copyAABB = *pAABB;
+        AABB_Move(&copyAABB, (sVec3 *) &pAnimObjVar->pAnimOutput->aMat[0].Wx);
+        if (!WorldCullVisibilityAABB(&copyAABB.min, &copyAABB.max)) {
+            return;
+        }
+        XEnable(X_CLIPPING);
+    }
+    animsRendered++;
+
+    AnimStorePosMat(pAnimCtrl, &pAnimObjVar->pAnimOutput->aMat[pAnimCtrl->bone]);
+
+    if (pAnimData->type == ANIM_OBJ_SKIN) {
+        if (pAnimObjVar->dbgFlags.bSkin) {
+            pAnimData->pSkins->frame = frame;
+            for (sk = 0; sk < pAnimData->pSkins->numSkins; sk++) {
+                pSkinC = &pAnimData->pSkins->aSkinC[sk];
+                AnimRender(pSkinC->pSkin, pAnimObjVar->pAnimOutput, pSkinC->pXMD);
+            }
+        }
+        return;
+    }
+    if (pAnimData->type == ANIM_OBJ_RIGID) {
+        s32 nodeIdx;
+        sMat44 *pMat;
+
+        XMatrixMode(X_MODEL);
+        XPushMatrix();
+
+        for (nodeIdx = 0; nodeIdx < pAnimObjVar->pAnimOutput->numNodes; nodeIdx++) {
+            pMat = &pAnimObjVar->pAnimOutput->aMat[nodeIdx];
+
+            XLoadIdentity();
+            XMultMatrix44(pMat);
+            XRenderObject(pAnimData->pXMDs->apXMD[nodeIdx].pXMD);
+        }
+
+        XPopMatrix();
+    }
+}
+
+/*
+================
 AnimObjRenderXG
 
 Finds the pose of an object, and draws it: as a skin, or as a model for each node
